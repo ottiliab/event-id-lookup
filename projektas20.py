@@ -11,13 +11,16 @@ def geteventlist():
 
 
 def eventidsearch():
-    eventidlist = geteventlist()
-    userinput = input("Ange ett event-ID: ")
-    if userinput in eventidlist:
-        search = eventidlist[userinput]
-        print(f"************************\nEventid: {search["eventid"]}\nKälla: {search["source"]}\nInformation: {search["info"]}\nÅtgärd: {search["action"]}")
-    else:
-        print("*****************\nFelaktigt event-ID\n*****************\nOm event-ID:t finns men inte hittas, skapa gärna en ticket: github.com/ottiliab/event-id-lookup/issues\n*****************")
+        eventidlist = geteventlist()
+        userinput = (input("Ange ett event-ID: "))
+        if userinput in eventidlist: 
+            search = eventidlist[userinput]
+            print(f"*****************\nEventid: {search["eventid"]}\nKälla: {search["source"]}\nInformation: {search["info"]}\nÅtgärd: {search["action"]}")
+        elif userinput.isdigit() == False: #om input innehåller något annat än siffror
+            print("Ange endast siffror!")
+        else:
+            print("*****************\nFelaktigt event-ID\nOm event-ID:t finns men inte hittas, skapa gärna en ticket: github.com/ottiliab/event-id-lookup/issues")
+
     
 def meny():
     choice = int(input("************************Meny************************\n1. Sök event-id\n2. Visa version\n3. Hjälp\n4. Avsluta\nAnge ditt val: "))
@@ -29,7 +32,7 @@ def checkos():
 
 while True:
     try:
-        system = checkos()
+        system = checkos() #Kontrollerar vilket operativsystem som används
         if system == "Windows":
             pass
         else:

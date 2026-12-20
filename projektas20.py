@@ -1,6 +1,7 @@
 import csv
 import platform
 
+inteallsettvirus = r"X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
 def geteventlist():
     eventlist = {}
     with open("masterlist.csv", newline="", encoding="utf-8-sig") as file: #hämta in csv-filen

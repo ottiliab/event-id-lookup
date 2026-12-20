@@ -1,4 +1,5 @@
 import csv
+import platform
 
 def geteventlist():
     eventlist = {}
@@ -21,9 +22,19 @@ def eventidsearch():
 def meny():
     choice = int(input("************************Meny************************\n1. Sök event-id\n2. Visa version\n3. Hjälp\n4. Avsluta\nAnge ditt val: "))
     return choice
+def checkos():
+    os = platform.system()
+    return os
+
 
 while True:
     try:
+        system = checkos()
+        if system == "Windows":
+            pass
+        else:
+            print(f"{system} upptäckt. Vänligen kör programmet i windows")
+            break
         choice = meny()
         if choice == 1:
             eventidsearch()

@@ -44,7 +44,8 @@ while True:
         elif choice == 2:
             print("Ver. 1.0")
         elif choice == 3:
-            print("Det här är ett uppslagsverk för event-id:n från Windows Event Viewer.\nTryck på 1 i menyn och ange ett event-id för att få information om detta och åtgärder man kan vidta")
+            print("Det här är ett uppslagsverk för event-id:n från Windows Event Viewer.\nTryck på 1 i menyn och ange ett event-id för att få information om detta och åtgärder man kan vidta.\nTillgängliga ID:n\n1116\n1117\n4625\n4672\n4720\n4732\n4740\n1102\n7045")
+
         elif choice == 4:
             break
         else:

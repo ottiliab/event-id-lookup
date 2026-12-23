@@ -1,9 +1,9 @@
 ﻿eventid,source,info,action
 4624,Security,Lyckad inloggning,Kontrollera vilken typ av inloggning det är. 2 = Någon har loggat in lokalt via tangentbordet 3 = Tillgång till nätverksresurser 5 = Windowstjänster startar under ett konto 10 = Inloggning via remote desktop
 1116,Defender/Operational,Defender har upptäckt skadlig eller oönskad programvara,"Kontrollera om eventid 1117 finns kort efter i loggen, om inte har defender inte vidtagit någon åtgärd för hotet "
-1117,Defender/Operational,Defender har vidtagit åtgärd mot hotet,placeholder
+1117,Defender/Operational,Defender har vidtagit åtgärd mot hotet,"Kontrollera vilken åtgärd som vidtagits (t.ex. karantän, borttagning eller tillåten) och att den lyckades, dvs. att felkoden är 0x00000000. Kontrollera även sökväg, process och användare för att förstå hur hotet kom in. Om samma hot återkommer kan något finnas kvar på datorn, kör då en fullständig genomsökning."
 4625,Security,Misslyckad inloggning,Kontrollera antal misslyckade inloggningar. Väldigt många misslyckade försök kan tyda på en brute force-attack.
-4672,Security,Särskilda rättigheter tilldelade vid inloggning,placeholder
+4672,Security,Särskilda rättigheter tilldelade vid inloggning,"Kontrollera vilket konto det gäller och om det ska ha administratörsrättigheter. Händelsen är vanlig och oftast normal för SYSTEM, tjänstkonton och administratörer. Var uppmärksam på okända konton, ovanliga tider och känsliga rättigheter som SeDebugPrivilege. Jämför Logon ID med 4624 för att se hur och varifrån inloggningen skedde."
 4720,Security,Ett nytt användarkonto har skapats,Kontrollera vem som skapat kontot och verifiera behörigheter som lagts till
 4732,Security,En användare har lagt till i en säkerhetsgrupp,"Kontrollera kontot som lagt till, vilken grupp det lagts till i, och vilken rersurs gruppen ger tillgång till. ""Säkerhetsgrupp"" innebär att man blivit tilldelad en grupp som ger tillgång till en resurs. "
 4740,Security,Ett konto har blivit låst efter för många inloggningsförsök,Kontrollera 'Caller Computer name' och vilket konto som blivit låst. Kontrollera om man ser många 4625 i samband med detta.

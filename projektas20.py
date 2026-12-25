@@ -136,7 +136,7 @@ while True:
             eventidsearch()
 
         elif choice == "2":
-            print("Ver. 1.0")
+            print("Ver. 1.1")
 
         elif choice == "3":
             print(

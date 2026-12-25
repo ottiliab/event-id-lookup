@@ -28,18 +28,18 @@ def geteventlist():
                     not line.get(field) or not line[field].strip()
                     for field in required
                 ):
-                    print(f"Fel: Ogiltig data på rad {reader.line_num}.")
-                    return None
+                    print(f"Varning!: Ogiltig data på rad {reader.line_num}.")
+                    continue
 
                 eventid = line["eventid"]
 
                 if not eventid.isdigit():
-                    print(f"Fel: Ogiltigt event-ID på rad {reader.line_num}.")
-                    return None
+                    print(f"Varning!: Ogiltigt event-ID på rad {reader.line_num}.")
+                    continue
 
                 if eventid in eventlist:
-                    print(f"Fel: Event-ID {eventid} förekommer flera gånger.")
-                    return None
+                    print(f"Varning!: Event-ID {eventid} förekommer flera gånger.")
+                    continue
 
                 eventlist[eventid] = line
 

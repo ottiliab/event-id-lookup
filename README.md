@@ -22,8 +22,10 @@ flowchart TD
     os -- Ja --> meny["Visa menyn och läs in val"]
     meny --> val{"Vilket val?"}
 
-    val -- 1 --> las["Läs in masterlist.csv"]
-    las --> fraga["Fråga efter event-ID"]
+    val -- 1 --> las["Läs in masterlist.csv, varna för och hoppa över felaktiga rader"]
+    las --> last{"Kunde listan läsas in?"}
+    last -- Nej --> csvfel["Visa vad som är fel med filen"]
+    last -- Ja --> fraga["Fråga efter event-ID"]
     fraga --> finns{"Finns ID:t i listan?"}
     finns -- Ja --> visa["Visa källa, information och åtgärd"]
     finns -- Nej --> siffror{"Är det bara siffror?"}
@@ -31,7 +33,11 @@ flowchart TD
     siffror -- Nej --> text["Visa: Ange endast siffror!"]
 
     val -- 2 --> version["Visa version"]
-    val -- 3 --> hjalp["Visa hjälptext och alla event-ID:n i masterlist.csv"]
+    val -- 3 --> hjalp["Visa hjälptext"]
+    hjalp --> hjalplas["Läs in masterlist.csv, varna för och hoppa över felaktiga rader"]
+    hjalplas --> hjalplast{"Kunde listan läsas in?"}
+    hjalplast -- Nej --> hjalpfel["Visa vad som är fel med filen"]
+    hjalplast -- Ja --> lista["Visa alla event-ID:n"]
     val -- 4 --> slut
     val -- Annat --> ogiltigt["Visa felmeddelande"]
 
@@ -39,11 +45,13 @@ flowchart TD
     saknas --> igen
     text --> igen
     version --> igen
-    hjalp --> igen
+    csvfel --> igen
+    lista --> igen
+    hjalpfel --> igen
     ogiltigt --> igen
 ```
 
-"Börja om från början" betyder att skriptet kontrollerar operativsystemet och visar menyn igen, tills användaren väljer 4. Vid ett oväntat fel, till exempel om `masterlist.csv` saknas, visas felet och skriptet börjar om på samma sätt.
+"Börja om från början" betyder att skriptet kontrollerar operativsystemet och visar menyn igen, tills användaren väljer 4. Vid ett oväntat fel visas "Okänt fel" och skriptet börjar om på samma sätt.
 
 ## Systemkrav
 
@@ -113,6 +121,31 @@ Information: Misslyckad inloggning
 | `Felaktigt val, försök igen` | Siffran finns inte i menyn |
 | `Ange endast siffror!` | Sökningen innehåller något annat än siffror eller är tom |
 | `Felaktigt event-ID` | Event-ID:t finns inte i listan |
+
+### Meddelanden om masterlist.csv
+
+Listan kontrolleras varje gång den läses in, alltså vid val `1` och `3`.
+
+**Varningar** gäller en enskild rad. Raden hoppas över, men övriga event-ID:n fungerar som vanligt:
+
+| Meddelande | Betydelse |
+| --- | --- |
+| `Varning!: Ogiltig data på rad ...` | Raden har ett tomt fält eller fel antal kolumner |
+| `Varning!: Ogiltigt event-ID på rad ...` | Event-ID:t innehåller något annat än siffror |
+| `Varning!: Event-ID ... förekommer flera gånger.` | Event-ID:t finns på flera rader, och bara den första används |
+
+**Fel** gäller hela filen. Det går inte att söka förrän felet är åtgärdat:
+
+| Meddelande | Betydelse |
+| --- | --- |
+| `Fel: masterlist.csv kunde inte hittas.` | Filen saknas, eller så startades skriptet från fel mapp |
+| `Fel: Behörighet saknas för att läsa masterlist.csv.` | Filen är låst av ett annat program, eller så saknas läsbehörighet |
+| `Fel: CSV-filen är tom.` | Filen saknar innehåll |
+| `Fel: CSV-filen saknar obligatoriska kolumner.` | Någon av kolumnerna `eventid`, `source`, `info` och `action` saknas, eller så är de inte separerade med kommatecken |
+| `Fel: CSV-filen innehåller inga event-ID:n.` | Filen har inga giltiga rader |
+| `Fel: CSV-filen har felaktig teckenkodning.` | Filen är inte sparad som UTF-8 |
+| `Fel: Ogiltigt CSV-format: ...` | Citattecken används på fel sätt i filen |
+| `Fel vid läsning av CSV-filen: ...` | Filen kunde inte läsas av någon annan anledning |
 
 Saknas ett event-ID? Skapa gärna en [issue](https://github.com/ottiliab/event-id-lookup/issues).
 
